@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio Hafid N</title>
+<meta name="claude:search" content="Portofolio pribadi Hafid N berbahasa Indonesia bertema Jepang dengan gunung Fuji dan sakura. Berisi perkenalan, keahlian, hal yang sedang dipelajari, hobi, dan kontak. Ada tampilan ringkas untuk HP dan tampilan lengkap untuk desktop.">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf7f8;--card:#fff;--ink:#1b2445;--soft:#535d80;--sakura:#f3a6bd;--red:#c23b31;--line:#e8dde3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10152b;--card:#1a2140;--ink:#f1eef8;--soft:#b6bcd9;--line:#2f385f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10152b;--card:#1a2140;--ink:#f1eef8;--soft:#b6bcd9;--line:#2f385f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Zen Kaku Gothic New',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Shippori Mincho',serif;line-height:1.25;margin:0}
+.hero{position:relative;height:30rem;overflow:hidden;background:linear-gradient(#232b5c,#7a5a8f 55%,#f3a6bd);color:#fff;text-align:center}
+.hero>svg{position:absolute;bottom:0;left:0;width:100%;height:58%}
+.title{position:relative;padding:5rem 1rem 0}
+h1{font-size:3rem}
+.title p{margin:.3rem 0}
+.petal{position:absolute;top:-1rem;width:.8rem;height:.6rem;background:#ffd3df;border-radius:100% 0;animation:fall 9s linear infinite}
+@keyframes fall{to{transform:translate(-6rem,32rem) rotate(540deg)}}
+.wrap{max-width:62rem;margin:auto;padding:1.5rem}
+.note{background:var(--card);border:2px dashed var(--red);border-radius:1rem;padding:1rem;text-align:center;margin:0 0 1.5rem}
+.links{display:grid;gap:.7rem}
+.links a{display:block;padding:1rem 1.2rem;border-radius:1rem;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;overflow-wrap:anywhere;transition:transform .25s,border-color .25s}
+.links a:hover{transform:translateY(-3px);border-color:var(--sakura)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+p{color:var(--soft)}
+.hero p{color:#fff}
+.desk,nav{display:none}
+h2{font-size:2rem;margin:0 0 1rem}
+h2 small{display:block;font-size:1rem;color:var(--red)}
+@media (min-width:900px){
+body{font-size:18px}
+.note{display:none}
+.desk{display:block}
+.hero{height:100vh;min-height:34rem}
+.title{padding-top:9rem}
+h1{font-size:5.5rem}
+.petal{animation-name:fallbig}
+nav{display:flex;gap:.3rem;position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:5;padding:.4rem;border-radius:3rem;background:rgba(27,36,69,.55);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);white-space:nowrap}
+nav a{color:#fff;text-decoration:none;padding:.5rem 1.2rem;border-radius:2rem;transition:background .3s}
+nav a:hover{background:rgba(255,255,255,.22)}
+.wrap{padding:6rem 2rem 2rem}
+.about{display:grid;grid-template-columns:18rem 1fr;gap:3rem;align-items:center}
+.hanko{aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 8rem 'Shippori Mincho',serif;box-shadow:0 0 0 .8rem var(--sakura)}
+.tabs{display:flex;gap:.6rem;margin-bottom:1.2rem}
+.tabs button{font:inherit;font-weight:700;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--red);color:#fff;border-color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;animation:slide .7s cubic-bezier(.22,1,.36,1)}
+.cards[hidden]{display:none}
+.card{background:var(--card);border-radius:1.2rem;border-top:6px solid var(--sakura);padding:1.4rem;box-shadow:0 10px 30px rgba(27,36,69,.12)}
+.card b{font:800 2.6rem 'Shippori Mincho',serif;color:var(--red)}
+.links{grid-template-columns:1fr 1fr}
+}
+@keyframes slide{from{opacity:0;transform:translateX(4rem);filter:blur(10px)}}
+@keyframes fallbig{to{transform:translate(-14rem,105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal{display:none}.cards{animation:none}}
+</style>
+</head>
+<body>
+<nav><a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#jelajah">Jelajah</a><a href="#kontak">Kontak</a></nav>
+<header class="hero" id="beranda">
+<div class="title"><h1>Hafid N</h1><p lang="ja">ハフィド</p><p>Suka belajar bahasa Jepang, ilmu komputer, dan matematika</p></div>
+<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-label="Gunung Fuji">
+<circle cx="620" cy="90" r="42" fill="#ffe3d3"/>
+<path d="M60 300Q260 220 350 60Q400 48 450 60Q540 220 740 300Z" fill="#3b477f"/>
+<path d="M350 60Q400 48 450 60L492 128L462 112L436 140L408 108L378 142L348 112L309 126Z" fill="#fff"/>
+<path d="M0 260Q200 215 420 270T800 248V300H0Z" fill="#232b5c"/>
+<g fill="#c23b31"><path d="M95 190h110l-4 14H99zM108 215h84v9h-84zM116 204h11v80h-11zM173 204h11v80h-11z"/></g>
+</svg>
+<i class="petal" style="left:20%"></i><i class="petal" style="left:45%;animation-delay:3s"></i><i class="petal" style="left:70%;animation-delay:5s"></i><i class="petal" style="left:90%;animation-delay:1.5s"></i>
+</header>
+<main>
+<section class="wrap" id="tentang">
+<p class="note">🌸 Untuk tampilan lengkap, mohon beralih ke <strong>mode desktop</strong> lewat menu browser (⋮ → Situs desktop).</p>
+<div class="about">
+<div class="hanko desk" aria-hidden="true">学</div>
+<div><h2><small lang="ja">自己紹介</small>Tentang saya</h2>
+<p>Halo! Saya suka belajar, terutama bahasa Jepang, ilmu komputer, dan matematika. Saya orangnya aktif dan rutin berolahraga dengan konsisten.</p>
+<p>Saya bisa berbicara bahasa Indonesia, Jawa, Inggris, dan Jepang dengan lancar.</p></div>
+</div>
+</section>
+<section class="wrap desk" id="jelajah">
+<h2><small lang="ja">探検</small>Jelajahi saya</h2>
+<div class="tabs"><button aria-pressed="true" data-t="a">Keahlian</button><button aria-pressed="false" data-t="b">Sedang dipelajari</button><button aria-pressed="false" data-t="c">Hobi</button></div>
+<div class="cards" id="a">
+<div class="card"><b lang="ja">機</b><h3>Perangkat</h3><p>Mengoperasikan HP dan komputer dengan baik.</p></div>
+<div class="card"><b lang="ja">知</b><h3>AI</h3><p>Menggunakan AI dengan baik untuk membantu belajar dan berkarya.</p></div>
+<div class="card"><b lang="ja">語</b><h3>Bahasa</h3><p>Indonesia, Jawa, Inggris, dan Jepang.</p></div></div>
+<div class="cards" id="b" hidden>
+<div class="card"><b lang="ja">日</b><h3>Bahasa Jepang</h3><p>Terus memperdalam kosakata, tata bahasa, dan percakapan.</p></div>
+<div class="card"><b lang="ja">算</b><h3>Matematika</h3><p>Mengasah logika dan pemecahan soal.</p></div>
+<div class="card"><b lang="ja">網</b><h3>Web</h3><p>Belajar membuat website, mulai dari portofolio ini.</p></div></div>
+<div class="cards" id="c" hidden>
+<div class="card"><b lang="ja">学</b><h3>Belajar</h3><p>Senang mencari tahu hal baru.</p></div>
+<div class="card"><b lang="ja">走</b><h3>Olahraga</h3><p>Rutin dan konsisten menjaga badan tetap aktif.</p></div>
+<div class="card"><b lang="ja">電</b><h3>Komputer</h3><p>Mendalami ilmu komputer.</p></div></div>
+</section>
+<section class="wrap" id="kontak">
+<h2><small lang="ja">連絡先</small>Kontak</h2>
+<div class="links">
+<a href="https://instagram.com/hanzyourhope" target="_blank" rel="noopener">Instagram: @hanzyourhope</a>
+<a href="https://tiktok.com/@nvm_4me" target="_blank" rel="noopener">TikTok: @nvm_4me</a>
+<a href="https://github.com/hfid-svg" target="_blank" rel="noopener">GitHub: hfid-svg</a>
+<a href="mailto:yasiru374@gmail.com">Email: yasiru374@gmail.com</a>
+</div>
+</section>
+</main>
+<script>
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{x.setAttribute('aria-pressed',x===b);document.getElementById(x.dataset.t).hidden=x!==b}));
+</script>
+</body>
+</html>
