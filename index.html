@@ -351,19 +351,53 @@ addEventListener('scroll',update,{passive:true});addEventListener('resize',updat
 })();
 </script>
 <style>
-#balik{position:fixed;left:10px;top:max(10px,env(safe-area-inset-top));z-index:40;min-height:44px;display:inline-flex;align-items:center;padding:8px 18px;border-radius:99px;border:1px solid #8fd18a;background:#0d0f0eeb;color:#fff;font:600 13px Montserrat,system-ui,sans-serif;text-decoration:none}
-#balik[hidden]{display:none}
-@media(min-width:900px){#balik{font-size:17px;min-height:54px;padding:10px 26px}
-button[onclick*="'hak'"]{font-size:20px!important;min-height:64px!important;padding:16px 44px!important}
-div:has(>button[onclick*="'hak'"])>div{font-size:17px}}
+#info[open],#hak[open]{animation:buka .42s cubic-bezier(.2,.85,.25,1) both}
+#info[open].menutup,#hak[open].menutup{animation:lipat .28s cubic-bezier(.4,0,.8,.4) forwards;pointer-events:none}
+@keyframes buka{from{opacity:0;transform:translate(var(--dx,0),var(--dy,40px)) scale(.35)}}
+@keyframes lipat{to{opacity:0;transform:translate(var(--dx,0),var(--dy,40px)) scale(.35)}}
+#info::backdrop,#hak::backdrop{background:#0008;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#info[open]::backdrop,#hak[open]::backdrop{animation:terang .35s both}
+#info.menutup::backdrop,#hak.menutup::backdrop{animation:gelap .28s forwards}
+@keyframes terang{from{opacity:0}}
+@keyframes gelap{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#info::backdrop,#hak::backdrop{animation:none!important}}
+/* hak cipta lebih besar di desktop dan laptop */
+@media(min-width:900px){
+#hak{width:min(780px,90vw)!important;max-height:90vh!important}
+#hak>div{padding:38px 48px!important;font-size:19px!important;line-height:1.65}
+#hak h2{font-size:34px!important}
+#hak form button{font-size:19px!important;padding:16px!important}
+button[onclick*="'hak'"]{font-size:21px!important;min-height:66px!important;padding:16px 48px!important}
+div:has(>button[onclick*="'hak'"])>div{font-size:18px}}
+/* HP dengan "Situs desktop": ukuran mengikuti lebar layar */
+@media(min-width:900px) and (orientation:portrait){
+#hak{width:92vw!important}
+#hak>div{padding:5vw!important;font-size:3vw!important}
+#hak h2{font-size:5vw!important}
+#hak form button,button[onclick*="'hak'"]{font-size:3.2vw!important;padding:2.8vw 6vw!important}
+div:has(>button[onclick*="'hak'"])>div{font-size:2.6vw}}
 </style>
-<a id="balik" href="tokowebsite.html" hidden>‹ Kembali ke toko</a>
-<script>(()=>{
-let d=(history.state||{}).dariToko;
-try{d=d||sessionStorage.getItem('dariToko');sessionStorage.removeItem('dariToko')}catch(x){}
-if(window.name.startsWith('toko:')){d=d||window.name.slice(5);window.name=''}
-if(!d)return;
-try{history.replaceState({dariToko:d},'')}catch(x){}
-const a=document.getElementById('balik');/* hanya nama berkas biasa */
-if(!/[\/\\:]/.test(d)||d==='./')a.href=d;a.hidden=false})()</script>
+<script>
+(()=>{
+const info=document.getElementById('info'),hak=document.getElementById('hak'),diam=matchMedia('(prefers-reduced-motion: reduce)');
+/* pop-up tumbuh dari kartu atau tombol yang diketuk, lalu kembali ke sana */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('figure.card .more,button[onclick*="hak"]');if(!t)return;
+  const kartu=t.closest('figure.card'),r=(kartu||t).getBoundingClientRect(),d=kartu?info:hak;
+  d.style.setProperty('--dx',r.left+r.width/2-innerWidth/2+'px');
+  d.style.setProperty('--dy',r.top+r.height/2-innerHeight*(kartu&&innerWidth<900?.6:.5)+'px');
+},true);
+[info,hak].forEach(d=>{
+  const tutup=d.close.bind(d);let t;
+  d.close=()=>{
+    if(!d.open||d.classList.contains('menutup'))return;
+    if(diam.matches)return tutup();
+    d.classList.add('menutup');t=setTimeout(()=>{tutup();d.classList.remove('menutup')},280);
+  };
+  d.addEventListener('cancel',e=>{e.preventDefault();d.close()});
+  d.addEventListener('close',()=>{clearTimeout(t);d.classList.remove('menutup')});
+  d.querySelectorAll('form[method=dialog]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();d.close()}));
+});
+})();
+</script>
 </body></html>
